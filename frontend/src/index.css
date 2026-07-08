@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* بوت‌استرپ فقط برای گرید و برخی کلاس‌های کمکی در کنار Tailwind استفاده می‌شود */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --ink: #142c46;
+  --gold: #b8862e;
+}
+
+html, body {
+  direction: rtl;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background-color: #F5F6F8;
+  color: #142C46;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+/* بوت‌استرپ به صورت پیش‌فرض LTR است؛ رفع تداخل با جهت راست‌چین */
+.container, .container-fluid {
+  direction: rtl;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: #fff;
+}
+
+/* فوکوس قابل مشاهده برای دسترسی‌پذیری با کیبورد */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* اعداد قیمت / کد سفارش با فونت مونو برای حس یک بلیط/فاکتور چاپی */
+.font-ticket {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+/* المان امضادار طراحی: کارت محصول به شکل «بلیط کار چاپ» با پرفراسیون */
+.ticket-card {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ticket-perforation {
+  position: relative;
+  border-top: 2px dashed rgba(20, 44, 70, 0.18);
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: #F5F6F8;
+  border-radius: 999px;
+}
+
+.ticket-perforation::before { right: -8px; }
+.ticket-perforation::after { left: -8px; }
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(20, 44, 70, 0.25);
+  border-radius: 999px;
+}
